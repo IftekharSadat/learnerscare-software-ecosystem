@@ -1,0 +1,8 @@
+{
+  "title": "LearnersCare Software Ecosystem",
+  "description": "A unified portfolio of software applications, AI-powered tools, educational technology and digital solutions developed under LearnersCare.",
+  "upload_type": "software",
+  "creators": [{"name": "Iftekhar-Ur-Rahman, Syed", "orcid": "0009-0002-8414-8346", "affiliation": "LearnersCare Inc"}],
+  "keywords": ["educational technology", "AI in education", "HTML5", "open educational resources", "interactive learning", "LearnersCare"],
+  "related_identifiers": [{"identifier": "10.5281/zenodo.24463390", "relation": "isDocumentedBy", "resource_type": "publication-preprint", "scheme": "doi"}]
+}
