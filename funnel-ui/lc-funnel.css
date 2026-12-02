@@ -143,3 +143,4 @@ body{font-size:17px}
 .plans.p3{grid-template-columns:repeat(3,1fr);max-width:960px;margin:0 auto}
 @media(max-width:860px){.tabs{grid-template-columns:1fr}.plans.p3{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.mq div,.blob{animation:none}.sl-l,.sl-r{transform:none}}
+.pane{display:none}.pane.show{display:block}
