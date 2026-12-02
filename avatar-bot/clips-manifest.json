@@ -1,0 +1,327 @@
+[
+ {
+  "id": "G1",
+  "start": 1.1,
+  "end": 12.431,
+  "text": "Hi, I'm the LearnersCare IELTS assistant. Ask me anything about our IELTS practice platform: what it includes, who it is for, how pricing works, or how to reserve early access."
+ },
+ {
+  "id": "G2",
+  "start": 12.931,
+  "end": 21.871,
+  "text": "Happy to help with anything else about LearnersCare IELTS. If you're ready, you can reserve early access on this page. No payment is taken today."
+ },
+ {
+  "id": "G3",
+  "start": 22.371,
+  "end": 26.028,
+  "text": "You're welcome. When you're ready, the early-access form is just below."
+ },
+ {
+  "id": "A1",
+  "start": 26.768,
+  "end": 40.064,
+  "text": "LearnersCare IELTS is a web-based practice platform for the IELTS test. Learners practise Writing, Reading, Listening and Speaking, take full mock tests and track their progress, all in one place."
+ },
+ {
+  "id": "A2",
+  "start": 40.564,
+  "end": 50.978,
+  "text": "It's for two groups: institutions such as schools, colleges and coaching centres that want IELTS practice under their own brand, and individual students who want to practise on their own."
+ },
+ {
+  "id": "A3",
+  "start": 51.638,
+  "end": 60.801,
+  "text": "No. LearnersCare IELTS is a practice tool and is not affiliated with the official IELTS test owners. Feedback is a practice estimate, not an official score."
+ },
+ {
+  "id": "A4",
+  "start": 61.541,
+  "end": 67.535,
+  "text": "All four: Writing, Reading, Listening and Speaking. There are also full mock tests and a progress view."
+ },
+ {
+  "id": "A5",
+  "start": 68.195,
+  "end": 75.489,
+  "text": "Yes. You can open the free practice demo at ieltspractice.learnerscare.com. Its feedback is a sample estimate for practice."
+ },
+ {
+  "id": "A6",
+  "start": 75.989,
+  "end": 77.858,
+  "text": "No. It runs in a web browser."
+ },
+ {
+  "id": "A7",
+  "start": 78.358,
+  "end": 87.507,
+  "text": "It runs in a web browser. I don't have a confirmed list of supported phones and browsers, so please check the demo on your device or email info@learnerscare.com."
+ },
+ {
+  "id": "B1",
+  "start": 88.007,
+  "end": 94.404,
+  "text": "The Writing hub gives practice tasks and a sample feedback estimate, so learners can write, submit and review."
+ },
+ {
+  "id": "B2",
+  "start": 94.904,
+  "end": 102.06700000000001,
+  "text": "Reading and Listening have their own practice sections. Correct answers and explanations are only shown after the learner submits."
+ },
+ {
+  "id": "B3",
+  "start": 102.56700000000001,
+  "end": 105.249,
+  "text": "There's a Speaking hub for speaking practice sessions."
+ },
+ {
+  "id": "B4",
+  "start": 105.749,
+  "end": 111.009,
+  "text": "Yes. You can run timed, full-length mock tests, and learners can repeat them to see improvement."
+ },
+ {
+  "id": "B5",
+  "start": 111.509,
+  "end": 115.669,
+  "text": "Each learner has a progress view with their attempts over time.",
+  "trimmed": "second sentence (admin activity claim) removed until verified"
+ },
+ {
+  "id": "B6",
+  "start": 121.121,
+  "end": 133.44,
+  "text": "Feedback is an estimate for practice. In the demo, it uses a sample estimator and says so on screen. It isn't an official IELTS band score, so use it to guide study, not to predict your exact result."
+ },
+ {
+  "id": "B7",
+  "start": 133.94,
+  "end": 139.037,
+  "text": "No. We can't promise any band score. The platform helps you practise and see progress."
+ },
+ {
+  "id": "B8",
+  "start": 139.777,
+  "end": 145.47,
+  "text": "I don't have confirmed details on that. Please try the demo or email info@learnerscare.com."
+ },
+ {
+  "id": "B9",
+  "start": 146.21,
+  "end": 151.856,
+  "text": "I don't have confirmed details on certificates. Please email info@learnerscare.com."
+ },
+ {
+  "id": "B10",
+  "start": 152.516,
+  "end": 158.416,
+  "text": "I don't have confirmed details on interface languages. Please email info@learnerscare.com."
+ },
+ {
+  "id": "C1",
+  "start": 158.916,
+  "end": 166.637,
+  "text": "Yes. Your administrator sets the logo, colours, company name, address, phone and support email in the admin panel, with no code changes."
+ },
+ {
+  "id": "C2",
+  "start": 167.457,
+  "end": 174.962,
+  "text": "Yes, as an optional extra. The planned price is $297 one-time, plus an optional $49 a month for upkeep."
+ },
+ {
+  "id": "C3",
+  "start": 175.622,
+  "end": 180.559,
+  "text": "Only administrators. Content management is limited to verified admin accounts."
+ },
+ {
+  "id": "C4",
+  "start": 181.219,
+  "end": 190.8,
+  "text": "Administrators can manage practice content from the admin panel. I don't have confirmed details on adding your own question sets, so please email info@learnerscare.com."
+ },
+ {
+  "id": "C5",
+  "start": 191.46,
+  "end": 202.167,
+  "text": "Each plan covers a set number of student accounts: up to 100, 200, 500 or 1,000. Above 1,000, we offer a custom quote. If you grow, you can move to a larger plan."
+ },
+ {
+  "id": "D1",
+  "start": 202.667,
+  "end": 217.585,
+  "text": "Prices are planned early-access prices and may change before checkout opens. For institutions, monthly plans start at $99 a month for up to 100 students. For individual students, it's $19 a month or $99 a year."
+ },
+ {
+  "id": "D2",
+  "start": 218.405,
+  "end": 228.139,
+  "text": "Monthly: $99 for up to 100 students, $149 for 200, $249 for 500 and $399 for 1,000. We host it for you."
+ },
+ {
+  "id": "D3",
+  "start": 228.879,
+  "end": 240.26,
+  "text": "Yearly is planned at ten times the monthly price, which means two months free: $990, $1,490, $2,490 and $3,990 for the four sizes."
+ },
+ {
+  "id": "D4",
+  "start": 240.76,
+  "end": 256.62,
+  "text": "One-time is planned at $997 for up to 100 students, $1,497 for 200, $2,997 for 500 and $4,997 for 1,000. With one-time, you host it yourself. Larger and smaller sizes are also available."
+ },
+ {
+  "id": "D5",
+  "start": 257.12,
+  "end": 263.61,
+  "text": "For one learner: $19 a month, or $99 a year. That's less than $8.25 a month on the yearly plan."
+ },
+ {
+  "id": "D6",
+  "start": 264.27,
+  "end": 272.898,
+  "text": "Monthly and yearly: we host it for you. Yearly saves two months. One-time: you pay once and host it yourself. You choose your preference now and confirm at checkout."
+ },
+ {
+  "id": "D7",
+  "start": 273.398,
+  "end": 277.45,
+  "text": "Yes. The more students in the plan, the lower the price per student."
+ },
+ {
+  "id": "D8",
+  "start": 277.95,
+  "end": 283.546,
+  "text": "The final price and terms are shown at checkout before you pay. The optional website setup is separate."
+ },
+ {
+  "id": "D9",
+  "start": 284.046,
+  "end": 288.098,
+  "text": "These are planned early-access prices and may change before checkout opens."
+ },
+ {
+  "id": "D10",
+  "start": 288.598,
+  "end": 293.323,
+  "text": "I can't promise a locked price. Reserving gives you early access when checkout opens."
+ },
+ {
+  "id": "D11",
+  "start": 293.823,
+  "end": 300.766,
+  "text": "When checkout opens, you can say which method you prefer: PayPal, Payoneer or Stripe. Nothing is charged today."
+ },
+ {
+  "id": "D12",
+  "start": 303.567,
+  "end": 313.725,
+  "text": "Our refund policy is on learnerscare.com. I don't have a confirmed money-back guarantee for the software, so please read the refund policy page or email support@learnerscare.com."
+ },
+ {
+  "id": "E1",
+  "start": 314.225,
+  "end": 320.111,
+  "text": "Early access means you reserve your place now. When checkout opens, we email you and you finish your order."
+ },
+ {
+  "id": "E2",
+  "start": 320.771,
+  "end": 325.035,
+  "text": "Not yet. The form only reserves your place. No payment is taken today."
+ },
+ {
+  "id": "E3",
+  "start": 325.535,
+  "end": 333.743,
+  "text": "No. Reserving takes your name and email, and nothing is charged. When checkout opens, you'll see the final price before paying."
+ },
+ {
+  "id": "E4",
+  "start": 334.243,
+  "end": 338.527,
+  "text": "Choose a plan on this page, then fill in the short form. It takes about a minute."
+ },
+ {
+  "id": "E5",
+  "start": 339.187,
+  "end": 344.774,
+  "text": "Yes. Email support@learnerscare.com and we'll remove it. Nothing has been charged."
+ },
+ {
+  "id": "E6",
+  "start": 345.274,
+  "end": 347.979,
+  "text": "I don't have a confirmed date. We'll email you when it opens."
+ },
+ {
+  "id": "F1",
+  "start": 348.479,
+  "end": 351.568,
+  "text": "Each learner can only open their own attempts and feedback."
+ },
+ {
+  "id": "F2",
+  "start": 352.068,
+  "end": 357.176,
+  "text": "No. Correct answers and explanations aren't sent to the learner's browser before they submit."
+ },
+ {
+  "id": "F3",
+  "start": 357.676,
+  "end": 367.243,
+  "text": "I don't have confirmed details on data location or compliance. Please see our privacy policy on learnerscare.com or email info@learnerscare.com."
+ },
+ {
+  "id": "H1",
+  "start": 367.743,
+  "end": 376.996,
+  "text": "For general business questions, email info@learnerscare.com. For support, support@learnerscare.com. For help choosing, help@learnerscare.com."
+ },
+ {
+  "id": "H2",
+  "start": 377.576,
+  "end": 381.745,
+  "text": "LearnersCare is run by LearnersCare Inc., based in Austin, Texas, USA."
+ },
+ {
+  "id": "H3",
+  "start": 382.405,
+  "end": 386.843,
+  "text": "Of course. Please email info@learnerscare.com and our team will reply."
+ },
+ {
+  "id": "Z1",
+  "start": 387.58299999999997,
+  "end": 398.36,
+  "text": "I can only help with the LearnersCare IELTS software: what it includes, pricing, early access and the demo. For anything else, please ask our team at info@learnerscare.com."
+ },
+ {
+  "id": "Z2",
+  "start": 398.86,
+  "end": 404.329,
+  "text": "I don't have confirmed details on that. Please email info@learnerscare.com, or try the free demo."
+ },
+ {
+  "id": "Z3",
+  "start": 404.829,
+  "end": 412.99,
+  "text": "I'm here for the software rather than study coaching. You can practise in the platform's Writing, Reading, Listening and Speaking sections. Would you like to try the free demo?"
+ },
+ {
+  "id": "Z4",
+  "start": 413.73,
+  "end": 420.21,
+  "text": "I can only speak about LearnersCare IELTS. I'd suggest trying the free demo and deciding for yourself."
+ },
+ {
+  "id": "Z5",
+  "start": 420.21,
+  "end": 424.323,
+  "text": "Let's keep to questions about LearnersCare IELTS. How can I help with the platform?"
+ }
+]
