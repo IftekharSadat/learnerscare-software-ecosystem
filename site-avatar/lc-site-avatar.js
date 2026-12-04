@@ -40,11 +40,20 @@ var ST={ctx:null,topic:TOP[0][0],last:null,played:{}};
 var GEN=/^(more|another|next|something else|anything else|what else|continue|go on|tell me more)$/;
 function rank(q,ent){var qt=tok(q),qs={};qt.forEach(function(w){qs[w]=1});var qw=0;qt.forEach(function(w){qw+=idf(w)});return FAQ.map(function(e){var s=score(qt,qs,qw,e);if(ent&&e.e.indexOf(ent)>-1)s+=0.1;else if(ST.ctx&&e.e.indexOf(ST.ctx)>-1)s+=0.06;if(e.t===ST.topic)s+=0.02;return {e:e,s:s}}).sort(function(a,b){return b.s-a.s})}
 function opts(list,intent){return {clarify:{text:intent==='price'?'Which price are you asking about?':intent==='refund'?'Which refund policy do you mean?':'Which of these do you mean?',options:list}}}
-function decide(raw){var q=fix(raw).trim().replace(/^(hi|hello|hey|good (morning|afternoon|evening)|assalamu alaikum|salam)\b[\s,!.]*/,'');if(!q&&String(raw).trim())return {clarify:{text:'Hello! Ask me anything about LearnersCare, or pick a topic on the left.',options:[]}};if(!q)return {clarify:{text:'Type or say your question, or pick one from the list.',options:[]}};
+/* ---------- smart fallbacks: 1 off-topic, 2 meaningless, 3 vague, 4 needs a person, 5 greeting ---------- */
+var FILL={ok:1,okay:1,yes:1,no:1,yeah:1,hmm:1,um:1,uh:1,well:1,just:1,then:1,now:1,here:1,also:1,very:1,really:1};
+var SMALL=/^(hi|hello|hey|hiya|hi there|hello there|hey there|good (morning|afternoon|evening|day)|assalamu alaikum|salam|thanks|thank you|thank u|thanks a lot|thank you so much|thank you very much|ok thanks|okay thanks|ok thank you|okay thank you|how are you|how are you doing|how are you today|how r u|hows it going|how do you do|whats up|nice to meet you|bye|goodbye|good bye|see you)$/;
+var HUMAN=/\b(my|our) (own )?(account|order|orders|payment|invoice|receipt|password|login|purchase|subscription|profile|booking|enrolment|enrollment|personal data)\b|\b(order|invoice|receipt|transaction|ticket|reference) (number|no|id)\b|\bi (have )?(paid|bought|purchased|ordered)\b|\b(cant|cannot|can not|unable to|couldnt) (log ?in|sign ?in|access|open)\b|\b(reset|forgot|forgotten|change) (my )?password\b|\b(speak|talk|chat) (to|with) (a |an |the )?(human|person|agent|someone|team|staff|support|representative)\b|\breal person\b|\bcustomer (service|support|care)\b|\bcomplain|\bdelete my\b|\bcharged (twice|me)\b/;
+var VAGUE=/^(help|help me|i need help|need help|can you help|can you help me|please help|please help me|i have a question|question|questions|info|information|more info|more information|details|more details|tell me|tell me something|explain|anything|something|i need information|i want to know|i want to know more|i need some info|i need some information|options|menu|start|guide me|more|tell me more|something else|anything else|what else|another|next|continue|go on)$/;
+function norm(s){return String(s).toLowerCase().replace(/[\u2019']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function junk(s){var w=s.split(' ').filter(Boolean);if(!w.length)return true;if(s.replace(/[^a-z]/g,'').length<3)return true;if(w.length===1&&w[0].length<=3)return true;
+ var bad=0;w.forEach(function(x){if(/^\d+$/.test(x)||x.length<2||!/[aeiouy]/.test(x)||/[^aeiouy0-9]{5,}/.test(x)||/(.)\1{2,}/.test(x)||/asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|wert|erty|rtyu|tyui|yuio|uiop|zxcv|xcvb|cvbn|vbnm/.test(x))bad++});return bad*2>=w.length}
+function vopt(){return [{id:'S05',label:'Our courses'},{id:sid(28),label:'Our services'},{id:sid(11),label:'Partner courses'},{id:sid(40),label:'Our apps'}]}
+function decide(raw){var r0=norm(raw);if(r0&&SMALL.test(r0))return {fb:5,clarify:{text:'Hello! Ask me anything about LearnersCare, or pick a topic on the left.',options:[]}};var q=fix(raw).trim().replace(/^(hi|hello|hey|good (morning|afternoon|evening)|assalamu alaikum|salam)\b[\s,!.]*/,'');if(!q&&String(raw).trim())return {fb:5,clarify:{text:'Hello! Ask me anything about LearnersCare, or pick a topic on the left.',options:[]}};if(!q)return {clarify:{text:'Type or say your question, or pick one from the list.',options:[]}};
  var nq=q.replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();for(var fi=0;fi<FAQ.length;fi++){if(FAQ[fi].q.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()===nq)return {id:FAQ[fi].id,why:'exact'}}
  var es=ents(q),ent=null;var spec=es.filter(function(x){return x!=='udemy'&&x!=='apps'&&x!=='services'});if(es.indexOf('consult')>-1)spec=['consult'];ent=spec[0]||es[0]||null;
  var generic=GEN.test(q.replace(/[?.!]/g,''));
- if(generic&&ST.topic){var c=FAQ.filter(function(e){return e.t===ST.topic&&e.id!==ST.last}).sort(function(a,b){return (ST.played[a.id]||0)-(ST.played[b.id]||0)});if(c[0])return {id:c[0].id,why:'next in topic'}}
+ if(generic&&ST.topic&&ST.last){var c=FAQ.filter(function(e){return e.t===ST.topic&&e.id!==ST.last}).sort(function(a,b){return (ST.played[a.id]||0)-(ST.played[b.id]||0)});if(c[0])return {id:c[0].id,why:'next in topic'}}
  var pr=PRICE.test(q),rf=REFUND.test(q);
  var eff=ent||(ST.ctx&&(pr||rf||/^(what|tell|who|how|is|does|can|more|details|explain)\b/.test(q)&&q.split(/\s+/).length<=5)?ST.ctx:null);
  if(pr&&!rf){var pid=eff&&PRICEPID[eff];
@@ -52,14 +61,18 @@ function decide(raw){var q=fix(raw).trim().replace(/^(hi|hello|hey|good (morning
    if(pid)return {id:sid(pid),why:'price/'+eff};
    return opts(PRICEOPT.map(function(o){return {id:sid(PRICEPID[o[0]]),label:o[1]}}),'price')}
  if(rf&&!/\bcancel\b/.test(q)||rf&&/refund|money back/.test(q)){var rp=eff&&REFPID[eff];if(rp)return {id:sid(rp),why:'refund/'+eff};return opts(REFOPT.map(function(o){return {id:sid(REFPID[o[0]]),label:o[1]}}),'refund')}
- var R=rank(q,ent),t=R[0],n=R[1];
+ var R=rank(q,ent),t=R[0],n=R[1];if(t.s<0.78&&HUMAN.test(r0))return {out:true,fb:4};if(t.s<0.78&&VAGUE.test(r0))return {fb:3,clarify:{text:'Which of these do you mean?',options:vopt()}};
  if(ent&&WHATPID[ent]&&t.s<0.62&&!/certificate|contact|coupon|refund|waitlist|buy|enrol|who|where|when|how do|how does|can you|guarantee|label|clone/.test(q)){var w=WHATPID[ent];if(t.e.e.indexOf(ent)<0||t.s<0.45)return {id:sid(w),why:'entity/'+ent}}
+ var cw=words(q).filter(function(w){return !STOP[w]&&!WH[w]&&!FILL[w]});
+ if(!cw.length&&!ent&&(t.s<0.78||words(q).length<2))return VAGUE.test(r0)?{fb:3,clarify:{text:'Which of these do you mean?',options:vopt()}}:{out:true,fb:2};
  if(t.s>=0.5&&t.s-n.s>=0.03||t.s>=0.78)return {id:t.e.id,why:'match '+t.s.toFixed(2)};
- var dom=tok(q).filter(function(w){return w.indexOf('_')<0&&df[w]&&!WH[w]});if(!dom.length&&!ent)return {out:true};
+
+
+ var dom=tok(q).filter(function(w){return w.indexOf('_')<0&&df[w]&&!WH[w]});if(!dom.length&&!ent)return {out:true,fb:junk(r0)?2:1};
  if(t.s>=0.3){return opts(R.slice(0,3).map(function(x){return {id:x.e.id,label:x.e.q}}))}
  var rel=words(q).some(function(w){return VOC[w]&&!STOP[w]});
  if(rel||ent)return opts(R.slice(0,3).map(function(x){return {id:x.e.id,label:x.e.q}}));
- return {out:true}}
+ return {out:true,fb:junk(r0)?2:1}}
 /* ---------- UI (same format as the IELTS Assistant widget) ---------- */
 var IC={about:'M12 2a10 10 0 100 20 10 10 0 000-20zm0 5v1m0 3v6',courses:'M4 5l8-3 8 3-8 3-8-3zm2 4v5c0 1.5 3 3 6 3s6-1.500 6-3V9',partner:'M8 12a4 4 0 118 0M3 20c0-3 4-5 9-5s9 2 9 5',instr:'M3 5h18v11H3zM8 21h8M12 16v5',services:'M14.500 6.500a4 4 0 00-5 5L3 18l3 3 6.500-6.500a4 4 0 005-5l-3 3-2-2 3-3z',sprice:'M12 2v20M17 6.500C16 5 14 4.500 12 4.500c-3 0-5 1.300-5 3.300 0 4.500 10 2 10 6.500 0 2-2 3.300-5 3.300-2 0-4-.6-5-2.200',pay:'M3 6h18v12H3zM3 10h18',apps:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',more:'M12 3l2.600 5.600 6.100.7-4.500 4.200 1.200 6L12 16.500 6.600 19.500l1.200-6L3.300 9.300l6.100-.7z'};
 var SHORT={about:'About us',courses:'Courses',partner:'Partner & free',instr:'Instructors',services:'Services',sprice:'Prices',pay:'Payments',apps:'Apps',more:'More'};
@@ -106,7 +119,7 @@ function ctxUI(){}
 function stop(){try{v.pause()}catch(e){}clearTimeout(ldT);stg.classList.remove('ld1','done')}
 var ldT=null,lastEnd=0,shownT=null;
 function mark(){var bs=ql.querySelectorAll('.q');for(var i=0;i<bs.length;i++){var id=bs[i].getAttribute('data-id');bs[i].classList.toggle('cur',ST.last===id);bs[i].classList.toggle('done',!!ST.played[id]&&ST.last!==id)}var c=$('.q.cur',ql);if(c&&ql.scrollTo&&(c.offsetTop<ql.scrollTop||c.offsetTop+c.offsetHeight>ql.scrollTop+ql.clientHeight)){ql.scrollTo({top:Math.max(0,c.offsetTop-ql.offsetTop-6),behavior:'auto'})}qsUp()}
-function play(id){var e=entry(id);if(!e)return;var same=(ST.topic===e.t&&!msg);ST.topic=e.t;ST.last=id;ST.played[id]=(ST.played[id]||0)+1;var pri=e.e.filter(function(x){return x!=='price'})[0];if(pri)ST.ctx=pri;
+function play(id){var e=entry(id);if(!e)return;ST.fb=0;var same=(ST.topic===e.t&&!msg);ST.topic=e.t;ST.last=id;ST.played[id]=(ST.played[id]||0)+1;var pri=e.e.filter(function(x){return x!=='price'})[0];if(pri)ST.ctx=pri;
  if(same){mark()}else{msg=null;renderNav();renderQs();startPh()}
  clearTimeout(ldT);stg.classList.remove('done','tt','wl');tx.textContent='';
  if(!e.vid){stop();tx.textContent=e.a;stg.classList.add('tt');return}
@@ -121,8 +134,21 @@ var muted=false,WELCOME=CF.welcome||"",WV=CF.wvid||'',WP=CF.wposter||'',wDone=fa
 function welcome(){if(ST.last||wDone)return;wDone=true;v.poster=WP||PU.replace('{n}',1);if(WV){v.src=WV;v.muted=muted;v.onplaying=function(){stg.classList.remove('ld1','done')};v.onended=function(){lastEnd=Date.now();stg.classList.add('done')};var pr=v.play();if(pr&&pr.catch)pr.catch(function(){stg.classList.add('done')})}}
 $('.rpb',root).onclick=function(){stg.classList.remove('done');try{v.currentTime=0}catch(x){}var pr=v.play();if(pr&&pr.catch)pr.catch(function(){stg.classList.add('done')})};
 $('.mu',root).onclick=function(){muted=!muted;v.muted=muted;this.innerHTML=muted?SPK_OFF:SPK_ON};
+var FBU=CF.fburl||'',FBP=CF.fbpurl||'',ALT={1:[1,3],2:[2,3],3:[3,2],4:[4],5:[5,3]};
+function noVid(d){stop();stg.classList.remove('tt','done');msg=d.out?{text:'I could not find an approved answer for that.',options:[],out:true}:(d.clarify||{text:'Type or say your question, or pick one from the list.',options:[]});if(d.out){msg.options=[]}renderQs();ql.scrollTop=0}
+function pickFb(k){var a=ALT[k]||[k];for(var i=0;i<a.length;i++){if(a[i]!==ST.fb)return a[i]}return a[0]}
+function playFb(k,d){ST.fb=k;msg=k===3?{text:'',options:vopt()}:null;renderQs();ql.scrollTop=0;
+ clearTimeout(ldT);stg.classList.remove('done','tt','wl');tx.textContent='';
+ v.onplaying=function(){clearTimeout(ldT);stg.classList.remove('ld1','done');if(listening){mic.classList.add('wt');inp.placeholder='Answering... I will listen again when I finish'}};
+ v.onended=function(){lastEnd=Date.now();stg.classList.remove('ld1');stg.classList.add('done');if(listening){mic.classList.remove('wt');inp.placeholder='Listening... ask your next question';armIdle()}};
+ v.onerror=function(){clearTimeout(ldT);stg.classList.remove('ld1');noVid(d)};
+ var src=FBU.replace('{n}',k);if(FBP){v.poster=FBP.replace('{n}',k)}v.muted=muted;
+ if(v.getAttribute('src')===src){try{v.currentTime=0}catch(x){}}else{v.src=src}
+ ldT=setTimeout(function(){stg.classList.add('ld1')},400);
+ var pr=v.play();if(pr&&pr.catch)pr.catch(function(){clearTimeout(ldT);stg.classList.remove('ld1');stg.classList.add('done')})}
 function ask(q){q=String(q||'').trim();if(!q)return;var d=decide(q);if(d.id){play(d.id);return}
- stop();stg.classList.remove('tt','done');msg=d.out?{text:'I could not find an approved answer for that.',options:[],out:true}:d.clarify;if(d.out){msg.options=[]}renderQs();ql.scrollTop=0}
+ if(d.fb&&FBU){playFb(pickFb(d.fb),d);return}
+ noVid(d)}
 form.onsubmit=function(ev){ev.preventDefault();var q=inp.value;inp.value='';ask(q)};
 var phT=null,phI=0;function startPh(){clearInterval(phT);var items=FAQ.filter(function(e){return e.t===ST.topic}).map(function(e){return e.q});phI=0;function s(){if(inp.value||document.activeElement===inp||listening)return;inp.placeholder='Try: “'+items[phI%items.length]+'”';phI++}s();phT=setInterval(s,3200)}
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,listening=false,idleT=null;
@@ -139,5 +165,5 @@ function open(o){root.classList.toggle('open',o);fab.setAttribute('aria-expanded
 fab.onclick=function(){open(!root.classList.contains('open'))};$('.x',root).onclick=function(){open(false)};
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&root.classList.contains('open'))open(false)});
 setTimeout(function(){$('.tip',root).classList.add('off')},9000);
-window.lcSite={open:function(){open(true)},close:function(){open(false)},ask:ask,play:play,_decide:decide,_state:ST,_faq:FAQ};
+window.lcSite={open:function(){open(true)},close:function(){open(false)},ask:ask,play:play,_decide:decide,_state:ST,_faq:FAQ,_pickFb:pickFb};
 })();
