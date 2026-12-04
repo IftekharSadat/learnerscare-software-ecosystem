@@ -1,0 +1,11 @@
+1
+00:00:01,700 --> 00:00:08,190
+LearnersCare Inc. is a course discovery platform and AI-powered learning studio based in Austin, Texas.
+
+2
+00:00:08,810 --> 00:00:15,020
+On this site you can explore the courses we create and teach on Udemy, discover selected partner courses,
+
+3
+00:00:15,340 --> 00:00:22,170
+find free and discounted coupon deals, and learn about our course creation and promotion services for instructors and organizations.
