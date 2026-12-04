@@ -1,0 +1,26 @@
+1
+00:00:00,600 --> 00:00:02,480
+Hi, and welcome to LearnersCare.
+
+2
+00:00:03,480 --> 00:00:04,760
+I'm your assistant.
+
+3
+00:00:04,760 --> 00:00:09,192
+I can answer questions about our courses, services,
+partner courses, coupons and apps.
+
+4
+00:00:09,602 --> 00:00:11,682
+Is there anything you'd like to know?
+
+5
+00:00:11,682 --> 00:00:15,480
+Just type your question, tap the mic and speak, or
+pick one from the list below.
+
+6
+00:00:15,980 --> 00:00:16,630
+I'm listening.
+
