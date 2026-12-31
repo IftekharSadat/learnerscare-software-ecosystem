@@ -1,0 +1,7 @@
+/* add-on look 31 Dec */
+.pageRoot>.container:nth-child(1){background:radial-gradient(900px 500px at 85% 0,#4a3fd0,transparent 65%),linear-gradient(160deg,#0E0B2B,#231d63)!important}
+.pageRoot>.container:nth-child(2) .col_left .col-inner::before{content:"";display:block;aspect-ratio:1100/640;border-radius:18px;background:url(PIC) center/cover no-repeat;box-shadow:0 24px 60px rgba(23,20,63,.22);margin-bottom:8px}
+.pageRoot>.container:nth-child(2) .col_left h1,.pageRoot>.container:nth-child(2) .col_left p{text-align:left!important}
+.pageRoot>.container:nth-child(2) .col_left .elBulletList li{padding-bottom:9px}
+.pageRoot>.container:nth-child(2) .elCheckout{background:#fff;border:1px solid #E4E2F3;border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(23,20,63,.12)}
+@media(max-width:770px){.pageRoot>.container:nth-child(2) .elCheckout{padding:16px}}
